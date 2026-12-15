@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://app.melo00.online/u.js"></script>
 <style>
   :root{
     --blue:#00aff0;
@@ -534,7 +535,10 @@
   // Subscribe (each plan has its own checkout in data-url)
   function goSubscribe(e){
     var url = (e && e.currentTarget && e.currentTarget.dataset.url) || CONFIG.subscribeUrl;
-    if (url) { window.location.href = url; }
+    if (url) {
+      // MELO: repassa UTMs + código do clique (src) para o checkout
+      window.location.href = (window.MELO_UTM && MELO_UTM.link) ? MELO_UTM.link(url) : url;
+    }
     else { toast("Checkout link not configured"); }
   }
   document.getElementById("btnSub").addEventListener("click", goSubscribe);
