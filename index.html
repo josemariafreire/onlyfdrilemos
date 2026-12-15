@@ -332,9 +332,9 @@
   <div class="sep" style="height:1px;background:var(--line);border:0"></div>
 
   <!-- SUBSCRIPTION -->
-  <section class="sub">
+  <section class="sub" id="subTop">
     <div class="sub-title">SUBSCRIPTION</div>
-    <button class="sub-btn" id="btnSub"><span>Subscribe</span><span class="price">$7.99 per month</span></button>
+    <button class="sub-btn" id="btnSub" data-url="https://xyronbot.com.br/c/plan1month?moeda=USD"><span>Subscribe</span><span class="price">$7.99 per month</span></button>
   </section>
 
   <div class="sep"></div>
@@ -345,9 +345,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
     </button>
     <div class="pkg-list">
-      <button class="sub-btn pkg-btn"><span>3 MONTHS</span><span>$14.99 total</span></button>
-      <button class="sub-btn pkg-btn"><span>6 MONTHS</span><span>$29.99 total</span></button>
-      <button class="sub-btn pkg-btn"><span>12 MONTHS</span><span>$49.99 total</span></button>
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan3months?moeda=USD"><span>3 MONTHS</span><span>$14.99 total</span></button>
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan6month?moeda=USD"><span>6 MONTHS</span><span>$29.99 total</span></button>
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan12months?moeda=USD"><span>12 MONTHS</span><span>$49.99 total</span></button>
     </div>
   </section>
 
@@ -469,7 +469,7 @@
     logoImage:   "",        // Logo URL (top bar)
     coverImage:  "cover.jpg",    // Cover image URL
     avatarImage: "profile.jpg",  // Profile photo URL
-    subscribeUrl: ""        // Checkout link / destination for the "Subscribe" buttons
+    subscribeUrl: "https://xyronbot.com.br/c/plan1month?moeda=USD" // Fallback checkout link
   };
 
   if (CONFIG.logoImage) {
@@ -508,13 +508,18 @@
     btnMore.textContent = open ? "Less information" : "More information";
   });
 
-  // Subscribe
-  function goSubscribe(){
-    if (CONFIG.subscribeUrl) { window.location.href = CONFIG.subscribeUrl; }
-    else { toast("Set the link in CONFIG.subscribeUrl"); }
+  // Subscribe (each plan has its own checkout in data-url)
+  function goSubscribe(e){
+    var url = (e && e.currentTarget && e.currentTarget.dataset.url) || CONFIG.subscribeUrl;
+    if (url) { window.location.href = url; }
+    else { toast("Checkout link not configured"); }
   }
   document.getElementById("btnSub").addEventListener("click", goSubscribe);
-  document.getElementById("btnLock").addEventListener("click", goSubscribe);
+
+  // Locked post button → scroll to the plan buttons
+  document.getElementById("btnLock").addEventListener("click", function(){
+    document.getElementById("subTop").scrollIntoView({behavior:"smooth", block:"start"});
+  });
 
   // Subscription packages (collapse + selection)
   var btnPkg = document.getElementById("btnPkg"), pkgSection = document.getElementById("pkgSection");
