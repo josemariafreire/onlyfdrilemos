@@ -88,17 +88,6 @@
   .pname svg{width:19px;height:19px;color:#4a5560}
   .handle{font-size:14px;color:var(--muted);margin-top:4px}
   .bio{margin-top:16px;font-size:15px;line-height:22px;color:#2a2a2a}
-  .extra{
-    margin-top:14px;color:#c4cbd2;font-size:15px;line-height:22px;
-    max-height:24px;overflow:hidden;position:relative;transition:max-height .3s ease;
-  }
-  .extra::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
-    background:linear-gradient(180deg,rgba(255,255,255,0),#fff);
-  }
-  .extra.open{max-height:300px;color:#7b8794}
-  .extra.open::after{display:none}
-  .more{display:block;margin:12px 0 18px;color:var(--blue);font-size:14px;padding:4px 0}
 
   .sep{height:8px;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
@@ -340,8 +329,6 @@
       </div>
       <div class="handle">@idrilemoos</div>
       <p class="bio">Dri Lemos here to take care of all of your needs 💙<br>DM me! I love chatting 💙</p>
-      <div class="extra" id="extra">Additional profile information.</div>
-      <button class="more" id="btnMore">More information</button>
     </div>
   </section>
 
@@ -545,11 +532,7 @@
   });
 
   // More information
-  var extra = document.getElementById("extra"), btnMore = document.getElementById("btnMore");
-  btnMore.addEventListener("click", function(){
-    var open = extra.classList.toggle("open");
-    btnMore.textContent = open ? "Less information" : "More information";
-  });
+  // (removed: extra section deleted from the profile)
 
   // Subscribe (each plan has its own checkout in data-url)
   function goSubscribe(e){
